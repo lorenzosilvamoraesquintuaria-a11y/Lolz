@@ -235,5 +235,132 @@
       "1v1",
       "Corrida de edição"
     ]
+  },
+  {
+    "name": "Infinite Edit Run",
+    "code": "1269-6181-1603",
+    "creator": "osirion",
+    "category": "Edição",
+    "description": "Percurso infinito de edição com cronômetro para praticar mecânica e continuidade.",
+    "image": "",
+    "url": "https://www.fortnite.com/@osirion/1269-6181-1603",
+    "difficulty": "Progressivo",
+    "tags": [
+      "Treino",
+      "Edição",
+      "Parkour"
+    ]
+  },
+  {
+    "name": "Skateboard 999+ Obby Parkour",
+    "code": "2359-6231-1597",
+    "creator": "fortcraft_maps",
+    "category": "Movimentação",
+    "description": "Percurso de obstáculos com skate, checkpoints e diferentes mundos.",
+    "image": "",
+    "url": "https://www.fortnite.com/creative/island-codes/2359-6231-1597",
+    "difficulty": "Variado",
+    "tags": [
+      "Parkour",
+      "Obstáculos"
+    ]
+  },
+  {
+    "name": "Free Run - Only Up Course with Checkpoints",
+    "code": "4602-6747-6714",
+    "creator": "007-b24",
+    "category": "Movimentação",
+    "description": "Percurso vertical com plataformas, saltos e checkpoints.",
+    "image": "",
+    "url": "https://www.fortnite.com/@007-b24/4602-6747-6714",
+    "difficulty": "Difícil",
+    "tags": [
+      "Parkour",
+      "Only Up"
+    ]
+  },
+  {
+    "name": "Escape The World Parkour",
+    "code": "6831-5416-6480",
+    "creator": "Devan_Studios",
+    "category": "Parkour",
+    "description": "Percurso de parkour por biomas com escalada e movimentação.",
+    "image": "",
+    "url": "https://www.youtube.com/watch?v=BshXzuJpVVE",
+    "difficulty": "Variado",
+    "tags": [
+      "Parkour",
+      "Movimentação"
+    ]
+  },
+  {
+    "name": "The Floor is Lava Parkour",
+    "code": "9212-1228-9476",
+    "creator": "Terrysboy",
+    "category": "Parkour",
+    "description": "Percurso de oito fases com plataformas e obstáculos.",
+    "image": "",
+    "url": "https://www.youtube.com/watch?v=jrqdTwt9mag",
+    "difficulty": "Fácil",
+    "tags": [
+      "Parkour",
+      "Obstáculos"
+    ]
+  },
+  {
+    "name": "Falling Up",
+    "code": "4185-8103-4745",
+    "creator": "Epic Games / Fall Guys island",
+    "category": "Movimentação",
+    "description": "Percurso vertical de plataformas e obstáculos inspirado em Fall Guys.",
+    "image": "",
+    "url": "https://dev.epicgames.com/documentation/fortnite/building-fall-guys-islands-in-fortnite-creative",
+    "difficulty": "Variado",
+    "tags": [
+      "Parkour",
+      "Plataforma"
+    ]
+  },
+  {
+    "name": "Tumble Towers",
+    "code": "1985-3300-5865",
+    "creator": "Epic Games / Fall Guys island",
+    "category": "Desafios",
+    "description": "Corrida vertical com desafios de plataforma e tempo.",
+    "image": "",
+    "url": "https://dev.epicgames.com/documentation/fortnite/building-fall-guys-islands-in-fortnite-creative",
+    "difficulty": "Variado",
+    "tags": [
+      "Plataforma",
+      "Corrida"
+    ]
+  },
+  {
+    "name": "Bean Circuit",
+    "code": "0057-3389-4313",
+    "creator": "Epic Games / Fall Guys island",
+    "category": "Movimentação",
+    "description": "Circuito com corrida, saltos, mergulhos e obstáculos.",
+    "image": "",
+    "url": "https://dev.epicgames.com/documentation/fortnite/building-fall-guys-islands-in-fortnite-creative",
+    "difficulty": "Variado",
+    "tags": [
+      "Movimentação",
+      "Corrida"
+    ]
+  },
+  {
+    "name": "Pegwin Pickup",
+    "code": "7485-7322-4774",
+    "creator": "Epic Games / Fall Guys island",
+    "category": "Desafios",
+    "description": "Desafio de exploração em arenas para encontrar personagens e completar o percurso.",
+    "image": "",
+    "url": "https://dev.epicgames.com/documentation/fortnite/building-fall-guys-islands-in-fortnite-creative",
+    "difficulty": "Variado",
+    "tags": [
+      "Desafio",
+      "Exploração"
+    ]
   }
 ]
