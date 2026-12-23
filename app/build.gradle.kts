@@ -6,13 +6,13 @@ plugins {
 
 android {
     namespace = "com.lolzexploit"
-    compileSdk = 37
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.lolzexploit"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
     buildFeatures { compose = true }
     compileOptions {
