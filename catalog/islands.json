@@ -362,5 +362,48 @@
       "Desafio",
       "Exploração"
     ]
+  },
+  {
+    "name": "Easy 1v1 Edit-Parkour",
+    "code": "9521-4531-2394",
+    "creator": "assasinfn",
+    "category": "Edição",
+    "description": "Corrida de edição para praticar sozinho ou competir com outra pessoa.",
+    "image": "",
+    "url": "https://www.fortnite.com/@assasinfn/9521-4531-2394",
+    "difficulty": "Iniciante",
+    "tags": [
+      "Edição",
+      "Parkour",
+      "Corrida"
+    ]
+  },
+  {
+    "name": "Edit Parkour",
+    "code": "5937-1178-8723",
+    "creator": "sxna",
+    "category": "Edição",
+    "description": "Percurso de edição para praticar individualmente ou em dupla.",
+    "image": "",
+    "url": "https://www.fortnite.com/@sxna/5937-1178-8723",
+    "difficulty": "Variado",
+    "tags": [
+      "Edição",
+      "Treino"
+    ]
+  },
+  {
+    "name": "EditRun 01 | By ZELL",
+    "code": "4245-3789-1702",
+    "creator": "br22k",
+    "category": "Edição",
+    "description": "Corrida de edição com percurso otimizado para speedrun e repetição de treino.",
+    "image": "",
+    "url": "https://www.fortnite.com/creative/island-codes/4245-3789-1702",
+    "difficulty": "Variado",
+    "tags": [
+      "Edição",
+      "Speedrun"
+    ]
   }
 ]
