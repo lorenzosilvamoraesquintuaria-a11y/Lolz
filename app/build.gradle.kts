@@ -60,15 +60,20 @@ val downloadMissingCardArt by tasks.registering {
             val target = cardsDir.resolve(fileName)
             if (!target.exists()) {
                 try {
-                    java.net.URL(imageUrl).openStream().use { input ->
-                        target.outputStream().use { output -> input.copyTo(output) }
-                    }
-                    if (target.length() < 128L) {
-                        target.delete()
-                        logger.warn("Card artwork download returned an invalid file: $fileName")
+                    val connection = java.net.URL(imageUrl).openConnection()
+                    connection.connectTimeout = 10000
+                    connection.readTimeout = 15000
+                    connection.setRequestProperty("User-Agent", "DeckRoyale-AssetSync/1.0")
+                    val bytes = connection.getInputStream().use { it.readBytes() }
+                    val pngSignature = byteArrayOf(
+                        0x89.toByte(), 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A
+                    )
+                    if (bytes.size > 128 && bytes.copyOfRange(0, 8).contentEquals(pngSignature)) {
+                        target.writeBytes(bytes)
+                    } else {
+                        logger.warn("Card artwork response was not a valid PNG: $fileName")
                     }
                 } catch (error: Exception) {
-                    target.delete()
                     logger.warn("Could not download $fileName; runtime CDN fallback remains enabled. ${error.message}")
                 }
             }
