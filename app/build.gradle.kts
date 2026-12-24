@@ -29,7 +29,54 @@ val syncClashAssets by tasks.registering(Copy::class) {
     from("../clash-assets/ui") { into("ui") }
     into(generatedClashAssets)
 }
-tasks.named("preBuild").configure { dependsOn(syncClashAssets) }
+
+val missingCardArt = mapOf(
+    "ronin.png" to "https://api-assets.clashroyale.com/cards/300/X0dTFs7OGUavreDEzOtYd_YNZ8Zly6qgAE-dd-bNfWU.png",
+    "minion-giant.png" to "https://api-assets.clashroyale.com/cards/300/VRjL0yVLzrnoe-IBh2l2fDHDok0L-UoM9cG-X_8xbMk.png",
+    "barbarian-king.png" to "https://api-assets.clashroyale.com/cards/300/y_9ptoQP31ba01_EDFvXb7k9OotwUAhZRAkMbj2zmHk.png",
+    "giant-ev1.png" to "https://api-assets.clashroyale.com/cardevolutions/300/Axr4ox5_b7edmLsoHxBX3vmgijAIibuF6RImTbqLlXE.png",
+    "minion-horde-ev1.png" to "https://api-assets.clashroyale.com/cardevolutions/300/Wyjq5l0IXHTkX9Rmpap6HaH08MvjbxFp1xBO9a47YSI.png",
+    "princess-ev1.png" to "https://api-assets.clashroyale.com/cardevolutions/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png",
+    "elite-barbarians-ev1.png" to "https://api-assets.clashroyale.com/cardevolutions/300/C88C5JH_F3lLZj6K-tLcMo5DPjrFmvzIb1R2M6xCfTE.png",
+    "archer-queen-ev1.png" to "https://api-assets.clashroyale.com/cardevolutions/300/p7OQmOAFTery7zCzlpDdm-LOD1kINTm42AwIHchZfWk.png",
+    "electro-giant-ev1.png" to "https://api-assets.clashroyale.com/cardevolutions/300/_uChZkNHAMq6tPb3v6A49xinOe3CnhjstOhG6OZbPYc.png",
+    "mirror-ev1.png" to "https://api-assets.clashroyale.com/cardevolutions/300/wC6Cm9rKLEOk72zTsukVwxewKIoO4ZcMJun54zCPWvA.png",
+    "balloon-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/qBipxLo-3hhCnPrApp2Nn3b2NgrSrvwzWytvREev0CY.png",
+    "valkyrie-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
+    "ice-wizard-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
+    "dark-prince-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
+    "bowler-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png",
+    "electro-wizard-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/RsFaHgB3w6vXsTjXdPr3x8l_GbV9TbOUCvIx07prbrQ.png",
+    "berserker-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/NA6W8S1JBYBlOPwD3dNvJLFvVDKq-UuBs_J3i3ewLFI.png",
+    "tombstone-hero.png" to "https://api-assets.clashroyale.com/cardheroes/300/LjSfSbwQfkZuRJY4pVxKspZ-a0iM5KAhU8w-a_N5Z7Y.png"
+)
+
+val downloadMissingCardArt by tasks.registering {
+    dependsOn(syncClashAssets)
+    doLast {
+        val cardsDir = generatedClashAssets.get().dir("cards").asFile
+        cardsDir.mkdirs()
+        missingCardArt.forEach { (fileName, imageUrl) ->
+            val target = cardsDir.resolve(fileName)
+            if (!target.exists()) {
+                try {
+                    java.net.URL(imageUrl).openStream().use { input ->
+                        target.outputStream().use { output -> input.copyTo(output) }
+                    }
+                    if (target.length() < 128L) {
+                        target.delete()
+                        logger.warn("Card artwork download returned an invalid file: $fileName")
+                    }
+                } catch (error: Exception) {
+                    target.delete()
+                    logger.warn("Could not download $fileName; runtime CDN fallback remains enabled. ${error.message}")
+                }
+            }
+        }
+    }
+}
+
+tasks.named("preBuild").configure { dependsOn(downloadMissingCardArt) }
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2026.06.01")
     implementation(composeBom)
