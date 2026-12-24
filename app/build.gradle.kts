@@ -30,6 +30,10 @@ val syncClashAssets by tasks.registering(Copy::class) {
     into(generatedClashAssets)
 }
 
+// Ensure generated Clash assets exist before Android processes the main asset source set.
+tasks.named("preBuild").configure {
+    dependsOn(syncClashAssets)
+}
 
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2026.06.01")
