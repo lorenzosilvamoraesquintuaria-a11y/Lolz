@@ -1,4 +1,4 @@
-name: Android CI
+name: LOLZ Decks Android CI
 on:
   push:
     branches: [ "main", "clash-royale-rebuild" ]
