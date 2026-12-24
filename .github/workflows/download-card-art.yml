@@ -18,7 +18,8 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Download and validate the 18 official card images
+      - name: Download and validate the available official card images
+        id: download
         shell: bash
         run: |
           python3 - <<'PY'
@@ -34,7 +35,6 @@ jobs:
               "minion-horde-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/Wyjq5l0IXHTkX9Rmpap6HaH08MvjbxFp1xBO9a47YSI.png",
               "princess-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png",
               "elite-barbarians-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/C88C5JH_F3lLZj6K-tLcMo5DPjrFmvzIb1R2M6xCfTE.png",
-              "archer-queen-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/p7OQmOAFTery7zCzlpDdm-LOD1kINTm42AwIHchZfWk.png",
               "electro-giant-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/_uChZkNHAMq6tPb3v6A49xinOe3CnhjstOhG6OZbPYc.png",
               "mirror-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/wC6Cm9rKLEOk72zTsukVwxewKIoO4ZcMJun54zCPWvA.png",
               "balloon-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/qBipxLo-3hhCnPrApp2Nn3b2NgrSrvwzWytvREev0CY.png",
@@ -49,6 +49,7 @@ jobs:
 
           destination = "app/src/main/assets/cards"
           os.makedirs(destination, exist_ok=True)
+          failures = []
 
           for filename, url in assets.items():
               target = os.path.join(destination, filename)
@@ -77,9 +78,12 @@ jobs:
                       print(f"Attempt {attempt}/3 failed for {filename}: {error}")
                       time.sleep(attempt * 3)
               if last_error:
-                  raise SystemExit(f"Could not download {filename}: {last_error}")
+                  failures.append(f"{filename}: {last_error}")
+                  print(f"MISSING {filename}: {last_error}")
 
-          print(f"Validated {len(assets)} official card images.")
+          print(f"Validated {len(assets) - len(failures)} of {len(assets)} available official card images.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"missing_count={len(failures)}\\n")
           PY
 
       - name: Commit the embedded images to main
@@ -93,3 +97,9 @@ jobs:
           fi
           git commit -m "Add missing official Clash Royale card artwork"
           git push origin HEAD:main
+
+      - name: Report unresolved official assets
+        if: steps.download.outputs.missing_count != '0'
+        run: |
+          echo "Some official image URLs are still unavailable. Successful downloads were committed; see the download step logs."
+          exit 1
