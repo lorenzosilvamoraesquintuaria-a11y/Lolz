@@ -9,8 +9,8 @@ android {
         applicationId = "com.lolzexploit"
         minSdk = 28
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
     }
     buildFeatures { compose = true }
     sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/clashAssets"))
