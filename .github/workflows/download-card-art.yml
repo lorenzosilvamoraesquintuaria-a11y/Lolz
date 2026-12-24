@@ -83,7 +83,7 @@ jobs:
 
           print(f"Validated {len(assets) - len(failures)} of {len(assets)} available official card images.")
           with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"missing_count={len(failures)}\\n")
+              output.write(f"missing_count={len(failures)}\n")
           PY
 
       - name: Commit the embedded images to main
