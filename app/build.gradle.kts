@@ -13,7 +13,7 @@ android {
         versionName = "1.2.0"
     }
     buildFeatures { compose = true }
-    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/clashAssets"))
+    sourceSets.getByName("main").assets.srcDir("$buildDir/generated/clashAssets")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
