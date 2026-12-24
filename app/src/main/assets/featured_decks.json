@@ -1,0 +1,272 @@
+[
+  {
+    "player": "SpicyCheetos",
+    "rank": 2,
+    "trophies": 3953,
+    "deckName": "EvoCannon Evo Bats 2.8 Cycle",
+    "avg": 2.8,
+    "cycle": 7,
+    "winRate": 49,
+    "games": 112,
+    "source": "https://royaleapi.com/decks/stats/barbarian-barrel,bats-ev1,cannon-ev1,fireball,ice-spirit,minion-giant,spear-goblins,valkyrie-hero",
+    "cards": [
+      [
+        "Barbarian Barrel",
+        "normal"
+      ],
+      [
+        "Bats",
+        "evo"
+      ],
+      [
+        "Cannon",
+        "evo"
+      ],
+      [
+        "Fireball",
+        "normal"
+      ],
+      [
+        "Valkyrie",
+        "hero"
+      ],
+      [
+        "Ice Spirit",
+        "normal"
+      ],
+      [
+        "Minion Giant",
+        "normal"
+      ],
+      [
+        "Spear Goblins",
+        "normal"
+      ]
+    ]
+  },
+  {
+    "player": "DICKIES SV",
+    "rank": 3,
+    "trophies": 3944,
+    "deckName": "Evo GobDrill 2.8 Cycle",
+    "avg": 2.8,
+    "cycle": 7,
+    "winRate": 47,
+    "games": 459,
+    "source": "https://royaleapi.com/decks/stats/fire-spirit,giant-snowball-ev1,goblin-drill-ev1,ice-wizard-hero,knight,poison,skeletons,tesla",
+    "cards": [
+      [
+        "Fire Spirit",
+        "normal"
+      ],
+      [
+        "Giant Snowball",
+        "evo"
+      ],
+      [
+        "Goblin Drill",
+        "evo"
+      ],
+      [
+        "Ice Wizard",
+        "hero"
+      ],
+      [
+        "Knight",
+        "normal"
+      ],
+      [
+        "Poison",
+        "normal"
+      ],
+      [
+        "Skeletons",
+        "normal"
+      ],
+      [
+        "Tesla",
+        "normal"
+      ]
+    ]
+  },
+  {
+    "player": "Tourist",
+    "rank": 4,
+    "trophies": 3939,
+    "deckName": "Pekka Bandit Evo BBD Ghost",
+    "avg": 3.8,
+    "cycle": 11,
+    "winRate": 53,
+    "games": 124,
+    "source": "https://royaleapi.com/decks/stats/arrows,baby-dragon-ev1,bandit,battle-ram-ev1,electro-wizard-hero,pekka,royal-ghost,zap",
+    "cards": [
+      [
+        "Arrows",
+        "normal"
+      ],
+      [
+        "Baby Dragon",
+        "evo"
+      ],
+      [
+        "Bandit",
+        "normal"
+      ],
+      [
+        "Battle Ram",
+        "evo"
+      ],
+      [
+        "Electro Wizard",
+        "hero"
+      ],
+      [
+        "P.E.K.K.A",
+        "normal"
+      ],
+      [
+        "Royal Ghost",
+        "normal"
+      ],
+      [
+        "Zap",
+        "normal"
+      ]
+    ]
+  },
+  {
+    "player": "Luca",
+    "rank": 5,
+    "trophies": 3935,
+    "deckName": "Golem HeroMiniPekka NW Phoenix",
+    "avg": 4.1,
+    "cycle": 11,
+    "winRate": 54,
+    "games": 19197,
+    "source": "https://royaleapi.com/decks/stats/arrows,bomber,elite-barbarians-ev1,golem,mini-pekka-hero,night-witch,phoenix,zap-ev1",
+    "cards": [
+      [
+        "Arrows",
+        "normal"
+      ],
+      [
+        "Bomber",
+        "normal"
+      ],
+      [
+        "Elite Barbarians",
+        "evo"
+      ],
+      [
+        "Golem",
+        "normal"
+      ],
+      [
+        "Mini P.E.K.K.A",
+        "hero"
+      ],
+      [
+        "Night Witch",
+        "normal"
+      ],
+      [
+        "Phoenix",
+        "normal"
+      ],
+      [
+        "Zap",
+        "evo"
+      ]
+    ]
+  },
+  {
+    "player": "Rakan",
+    "rank": 6,
+    "trophies": 3931,
+    "deckName": "LavaLoon Evo BBD",
+    "avg": 4.3,
+    "cycle": 13,
+    "winRate": 33,
+    "games": 12,
+    "source": "https://royaleapi.com/decks/stats/arrows,baby-dragon-ev1,balloon,lava-hound,minion-horde-ev1,minions,valkyrie-hero,vines",
+    "cards": [
+      [
+        "Arrows",
+        "normal"
+      ],
+      [
+        "Baby Dragon",
+        "evo"
+      ],
+      [
+        "Balloon",
+        "normal"
+      ],
+      [
+        "Valkyrie",
+        "hero"
+      ],
+      [
+        "Lava Hound",
+        "normal"
+      ],
+      [
+        "Minion Horde",
+        "evo"
+      ],
+      [
+        "Minions",
+        "normal"
+      ],
+      [
+        "Vines",
+        "normal"
+      ]
+    ]
+  },
+  {
+    "player": "Mohamed Light",
+    "rank": 19,
+    "trophies": 3830,
+    "deckName": "X-Bow HeroKnight 3.0 Cycle",
+    "avg": 3,
+    "cycle": 7,
+    "winRate": 51,
+    "games": 31306,
+    "source": "https://royaleapi.com/decks/stats/archers-ev1,electro-spirit,fireball,knight-hero,skeletons,tesla-ev1,the-log,x-bow",
+    "cards": [
+      [
+        "Archers",
+        "evo"
+      ],
+      [
+        "Electro Spirit",
+        "normal"
+      ],
+      [
+        "Fireball",
+        "normal"
+      ],
+      [
+        "Knight",
+        "hero"
+      ],
+      [
+        "Skeletons",
+        "normal"
+      ],
+      [
+        "Tesla",
+        "evo"
+      ],
+      [
+        "The Log",
+        "normal"
+      ],
+      [
+        "X-Bow",
+        "normal"
+      ]
+    ]
+  }
+]

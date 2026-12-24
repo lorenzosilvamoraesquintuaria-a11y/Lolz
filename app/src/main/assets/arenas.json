@@ -1,0 +1,146 @@
+[
+  {
+    "name": "Training Camp",
+    "subtitle": "Training Camp",
+    "trophies": 0,
+    "image": "arenas/arena0.png"
+  },
+  {
+    "name": "Arena 1",
+    "subtitle": "Goblin Stadium",
+    "trophies": 0,
+    "image": "arenas/arena1.png"
+  },
+  {
+    "name": "Arena 2",
+    "subtitle": "Bone Pit",
+    "trophies": 300,
+    "image": "arenas/arena2.png"
+  },
+  {
+    "name": "Arena 3",
+    "subtitle": "Barbarian Bowl",
+    "trophies": 600,
+    "image": "arenas/arena3.png"
+  },
+  {
+    "name": "Arena 4",
+    "subtitle": "Spell Valley",
+    "trophies": 1000,
+    "image": "arenas/arena4.png"
+  },
+  {
+    "name": "Arena 5",
+    "subtitle": "Builder's Workshop",
+    "trophies": 1300,
+    "image": "arenas/arena5.png"
+  },
+  {
+    "name": "Arena 6",
+    "subtitle": "P.E.K.K.A's Playhouse",
+    "trophies": 1600,
+    "image": "arenas/arena6.png"
+  },
+  {
+    "name": "Arena 7",
+    "subtitle": "Royal Arena",
+    "trophies": 2000,
+    "image": "arenas/arena7.png"
+  },
+  {
+    "name": "Arena 8",
+    "subtitle": "Frozen Peak",
+    "trophies": 2300,
+    "image": "arenas/arena8.png"
+  },
+  {
+    "name": "Arena 9",
+    "subtitle": "Jungle Arena",
+    "trophies": 2600,
+    "image": "arenas/arena9.png"
+  },
+  {
+    "name": "Arena 10",
+    "subtitle": "Hog Mountain",
+    "trophies": 3000,
+    "image": "arenas/arena10.png"
+  },
+  {
+    "name": "Arena 11",
+    "subtitle": "Electro Valley",
+    "trophies": 3400,
+    "image": "arenas/arena11.png"
+  },
+  {
+    "name": "Arena 12",
+    "subtitle": "Spooky Town",
+    "trophies": 3800,
+    "image": "arenas/arena12.png"
+  },
+  {
+    "name": "Arena 13",
+    "subtitle": "Rascal's Hideout",
+    "trophies": 4200,
+    "image": "arenas/arena13.png"
+  },
+  {
+    "name": "Arena 14",
+    "subtitle": "Serenity Peak",
+    "trophies": 4600,
+    "image": "arenas/arena14.png"
+  },
+  {
+    "name": "Arena 15",
+    "subtitle": "Miner's Mine",
+    "trophies": 5000,
+    "image": "arenas/arena15.png"
+  },
+  {
+    "name": "Arena 16",
+    "subtitle": "Executioner's Kitchen",
+    "trophies": 5500,
+    "image": "arenas/arena16.png"
+  },
+  {
+    "name": "Arena 17",
+    "subtitle": "Royal Crypt",
+    "trophies": 6000,
+    "image": "arenas/arena17.png"
+  },
+  {
+    "name": "Arena 18",
+    "subtitle": "Silent Sanctuary",
+    "trophies": 6500,
+    "image": "arenas/arena18.png"
+  },
+  {
+    "name": "Arena 19",
+    "subtitle": "Dragon Spa",
+    "trophies": 7000,
+    "image": "arenas/arena19.png"
+  },
+  {
+    "name": "Arena 20",
+    "subtitle": "Boot Camp",
+    "trophies": 7500,
+    "image": "arenas/arena20.png"
+  },
+  {
+    "name": "Arena 21",
+    "subtitle": "Clash Fest",
+    "trophies": 8000,
+    "image": "arenas/arena21.png"
+  },
+  {
+    "name": "Arena 22",
+    "subtitle": "PANCAKES!",
+    "trophies": 8500,
+    "image": "arenas/arena22.png"
+  },
+  {
+    "name": "Arena 23",
+    "subtitle": "Legendary Arena",
+    "trophies": 9000,
+    "image": "arenas/arena23.png"
+  }
+]

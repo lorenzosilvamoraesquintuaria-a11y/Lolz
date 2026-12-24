@@ -9,15 +9,26 @@ android {
         applicationId = "com.lolzexploit"
         minSdk = 28
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
     }
     buildFeatures { compose = true }
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/clashAssets"))
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+val generatedClashAssets = layout.buildDirectory.dir("generated/clashAssets")
+val syncClashAssets by tasks.registering(Copy::class) {
+    from("../clash-assets/arenas") { into("arenas") }
+    from("../clash-assets/badges") { into("badges") }
+    from("../clash-assets/chests") { into("chests") }
+    from("../clash-assets/trade-tokens") { into("trade-tokens") }
+    from("../clash-assets/ui") { into("ui") }
+    into(generatedClashAssets)
+}
+tasks.named("preBuild").configure { dependsOn(syncClashAssets) }
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2026.06.01")
     implementation(composeBom)

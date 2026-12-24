@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Draft",
+    "kind": "Baú",
+    "image": "chests/chest-draft.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Epic",
+    "kind": "Baú",
+    "image": "chests/chest-epic.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Fortune",
+    "kind": "Baú",
+    "image": "chests/chest-fortune.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Giant",
+    "kind": "Baú",
+    "image": "chests/chest-giant.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Gold Fortune",
+    "kind": "Baú",
+    "image": "chests/chest-gold-fortune.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Gold",
+    "kind": "Baú",
+    "image": "chests/chest-gold.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Goldcrate",
+    "kind": "Baú",
+    "image": "chests/chest-goldcrate.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "King",
+    "kind": "Baú",
+    "image": "chests/chest-king.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Kinglegendary",
+    "kind": "Baú",
+    "image": "chests/chest-kinglegendary.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Legendary",
+    "kind": "Baú",
+    "image": "chests/chest-legendary.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Lightning",
+    "kind": "Baú",
+    "image": "chests/chest-lightning.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Magical",
+    "kind": "Baú",
+    "image": "chests/chest-magical.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Megalightning",
+    "kind": "Baú",
+    "image": "chests/chest-megalightning.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Overflowgoldcrate",
+    "kind": "Baú",
+    "image": "chests/chest-overflowgoldcrate.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Plentifulgoldcrate",
+    "kind": "Baú",
+    "image": "chests/chest-plentifulgoldcrate.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Royalwild",
+    "kind": "Baú",
+    "image": "chests/chest-royalwild.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Silver",
+    "kind": "Baú",
+    "image": "chests/chest-silver.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Supermagical",
+    "kind": "Baú",
+    "image": "chests/chest-supermagical.png",
+    "description": "Arte do baú do jogo."
+  },
+  {
+    "name": "Wooden",
+    "kind": "Baú",
+    "image": "chests/chest-wooden.png",
+    "description": "Arte do baú do jogo."
+  }
+]

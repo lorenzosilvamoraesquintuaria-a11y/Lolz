@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Ouro",
+    "kind": "Moeda",
+    "image": "badges/Coin_01.png",
+    "description": "Recurso de progressão."
+  },
+  {
+    "name": "Gemas",
+    "kind": "Moeda",
+    "image": "badges/Gem_01.png",
+    "description": "Moeda especial."
+  },
+  {
+    "name": "Elixir",
+    "kind": "Batalha",
+    "image": "badges/Elixir_01.png",
+    "description": "Recurso usado para posicionar cartas."
+  },
+  {
+    "name": "Token comum",
+    "kind": "Token de troca",
+    "image": "trade-tokens/tt-common.png",
+    "description": "Token de troca comum."
+  },
+  {
+    "name": "Token raro",
+    "kind": "Token de troca",
+    "image": "trade-tokens/tt-rare.png",
+    "description": "Token de troca raro."
+  },
+  {
+    "name": "Token épico",
+    "kind": "Token de troca",
+    "image": "trade-tokens/tt-epic.png",
+    "description": "Token de troca épico."
+  },
+  {
+    "name": "Token lendário",
+    "kind": "Token de troca",
+    "image": "trade-tokens/tt-legendary.png",
+    "description": "Token de troca lendário."
+  },
+  {
+    "name": "Experiência",
+    "kind": "Progressão",
+    "image": "ui/experience.png",
+    "description": "Experiência de conta."
+  }
+]
