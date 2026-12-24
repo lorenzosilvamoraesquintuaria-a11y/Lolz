@@ -21,7 +21,7 @@ android {
 }
 val generatedClashAssets = layout.buildDirectory.dir("generated/clashAssets")
 val syncClashAssets by tasks.registering(Copy::class) {
-    from("../clash-assets/cards-150") { into("cards-150") }
+    from("../clash-assets/cards") { into("cards") }
     from("../clash-assets/arenas") { into("arenas") }
     from("../clash-assets/badges") { into("badges") }
     from("../clash-assets/chests") { into("chests") }
