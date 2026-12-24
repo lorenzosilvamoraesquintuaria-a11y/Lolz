@@ -13,28 +13,11 @@ android {
         versionName = "1.2.0"
     }
     buildFeatures { compose = true }
-    sourceSets.getByName("main").assets.srcDir("$buildDir/generated/clashAssets")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
-val generatedClashAssets = layout.buildDirectory.dir("generated/clashAssets")
-val syncClashAssets by tasks.registering(Copy::class) {
-    from("../clash-assets/cards") { into("cards") }
-    from("../clash-assets/arenas") { into("arenas") }
-    from("../clash-assets/badges") { into("badges") }
-    from("../clash-assets/chests") { into("chests") }
-    from("../clash-assets/trade-tokens") { into("trade-tokens") }
-    from("../clash-assets/ui") { into("ui") }
-    into(generatedClashAssets)
-}
-
-// Ensure generated Clash assets exist before Android processes the main asset source set.
-tasks.named("preBuild").configure {
-    dependsOn(syncClashAssets)
-}
-
 dependencies {
     val composeBom = platform("androidx.compose:compose-bom:2026.06.01")
     implementation(composeBom)
