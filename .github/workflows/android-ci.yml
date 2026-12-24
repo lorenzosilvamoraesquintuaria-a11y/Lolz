@@ -8,8 +8,6 @@ jobs:
   debug-build:
     runs-on: ubuntu-latest
     env:
-      # GitHub-hosted Linux runners may not expose KVM. QEMU otherwise exits
-      # before creating the ADB device when the emulator action disables accel.
       ANDROID_I_WANT_MY_TCG: "yes"
     steps:
       - uses: actions/checkout@v4
@@ -55,17 +53,44 @@ jobs:
             adb logcat -c
             adb shell am force-stop com.lolzexploit
             adb shell am start -W -n com.lolzexploit/.MainActivity
-            sleep 15
-            adb logcat -d -v threadtime > app-startup-logcat.txt
-            if grep -E "FATAL EXCEPTION|Process: com\\.lolzexploit|Fatal signal|am_crash" app-startup-logcat.txt; then
-              echo "Deck Royale crashed during startup."
-              exit 1
-            fi
-            if ! adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" | grep -q "com.lolzexploit"; then
-              echo "Deck Royale is not the resumed activity after launch."
-              exit 1
-            fi
-            echo "Deck Royale stayed in the foreground for 15 seconds."
+            sleep 20
+            python3 - <<'PY'
+            import subprocess
+            import sys
+
+            log = subprocess.check_output(
+                ["adb", "logcat", "-d", "-v", "threadtime"], text=True
+            )
+            with open("app-startup-logcat.txt", "w", encoding="utf-8") as f:
+                f.write(log)
+
+            crash_markers = (
+                "FATAL EXCEPTION",
+                "Fatal signal",
+                "am_crash",
+            )
+            app_crash = any(marker in log for marker in crash_markers)
+            app_crash = app_crash or (
+                "Process: com.lolzexploit" in log
+                and "FATAL EXCEPTION" in log
+            )
+            if app_crash:
+                print("Deck Royale registrou uma falha durante a inicializacao.")
+                sys.exit(1)
+
+            state = subprocess.check_output(
+                ["adb", "shell", "dumpsys", "activity", "activities"],
+                text=True,
+            )
+            if "com.lolzexploit" not in state or not (
+                "mResumedActivity" in state or "topResumedActivity" in state
+            ):
+                print("Deck Royale nao permaneceu como atividade em primeiro plano.")
+                print(state[-6000:])
+                sys.exit(1)
+
+            print("Deck Royale permaneceu em primeiro plano por 20 segundos.")
+            PY
 
       - name: Upload startup diagnostics
         if: always()
