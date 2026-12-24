@@ -18,72 +18,71 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Download and validate the available official card images
-        id: download
+      - name: Download and validate official card artwork
         shell: bash
         run: |
           python3 - <<'PY'
-          import os
-          import time
-          import urllib.request
+          import json, os, re, time, urllib.request
 
-          assets = {
-              "ronin.png": "https://api-assets.clashroyale.com/cards/300/X0dTFs7OGUavreDEzOtYd_YNZ8Zly6qgAE-dd-bNfWU.png",
-              "minion-giant.png": "https://api-assets.clashroyale.com/cards/300/VRjL0yVLzrnoe-IBh2l2fDHDok0L-UoM9cG-X_8xbMk.png",
-              "barbarian-king.png": "https://api-assets.clashroyale.com/cards/300/y_9ptoQP31ba01_EDFvXb7k9OotwUAhZRAkMbj2zmHk.png",
-              "giant-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/Axr4ox5_b7edmLsoHxBX3vmgijAIibuF6RImTbqLlXE.png",
-              "minion-horde-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/Wyjq5l0IXHTkX9Rmpap6HaH08MvjbxFp1xBO9a47YSI.png",
-              "princess-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png",
-              "elite-barbarians-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/C88C5JH_F3lLZj6K-tLcMo5DPjrFmvzIb1R2M6xCfTE.png",
-              "electro-giant-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/_uChZkNHAMq6tPb3v6A49xinOe3CnhjstOhG6OZbPYc.png",
-              "mirror-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/wC6Cm9rKLEOk72zTsukVwxewKIoO4ZcMJun54zCPWvA.png",
-              "balloon-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/qBipxLo-3hhCnPrApp2Nn3b2NgrSrvwzWytvREev0CY.png",
-              "valkyrie-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
-              "ice-wizard-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
-              "dark-prince-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
-              "bowler-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png",
-              "electro-wizard-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/RsFaHgB3w6vXsTjXdPr3x8l_GbV9TbOUCvIx07prbrQ.png",
-              "berserker-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/NA6W8S1JBYBlOPwD3dNvJLFvVDKq-UuBs_J3i3ewLFI.png",
-              "tombstone-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/LjSfSbwQfkZuRJY4pVxKspZ-a0iM5KAhU8w-a_N5Z7Y.png",
-          }
+          with open("app/src/main/assets/cards.json", encoding="utf-8") as source:
+              cards = json.load(source)
+
+          def slug(name):
+              special = {"P.E.K.K.A": "pekka", "Mini P.E.K.K.A": "mini-pekka", "Fire Spirits": "fire-spirits"}
+              return special.get(name, re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"))
 
           destination = "app/src/main/assets/cards"
           os.makedirs(destination, exist_ok=True)
           failures = []
 
-          for filename, url in assets.items():
+          def fetch(url, filename, required):
+              if not url or not url.startswith("https://"):
+                  return
               target = os.path.join(destination, filename)
-              last_error = None
+              if os.path.isfile(target) and os.path.getsize(target) > 1024:
+                  with open(target, "rb") as existing:
+                      if existing.read(8) == bytes([137,80,78,71,13,10,26,10]):
+                          return
+              error = None
               for attempt in range(1, 4):
                   try:
-                      request = urllib.request.Request(
-                          url,
-                          headers={"User-Agent": "DeckRoyale-AssetSync/1.0"}
-                      )
+                      request = urllib.request.Request(url, headers={"User-Agent": "DeckRoyale-AssetSync/1.0"})
                       with urllib.request.urlopen(request, timeout=30) as response:
                           data = response.read()
-                      if len(data) < 1024 or data[:8] != bytes([137, 80, 78, 71, 13, 10, 26, 10]):
-                          raise ValueError(f"Invalid or incomplete PNG ({len(data)} bytes)")
-                      width = int.from_bytes(data[16:20], "big")
-                      height = int.from_bytes(data[20:24], "big")
+                      if len(data) < 1024 or data[:8] != bytes([137,80,78,71,13,10,26,10]):
+                          raise ValueError("Invalid PNG")
+                      width, height = int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
                       if width < 100 or height < 100:
-                          raise ValueError(f"Unexpected image dimensions: {width}x{height}")
+                          raise ValueError(f"Unexpected dimensions {width}x{height}")
                       with open(target, "wb") as output:
                           output.write(data)
                       print(f"OK {filename}: {width}x{height}, {len(data)} bytes")
-                      last_error = None
-                      break
-                  except Exception as error:
-                      last_error = error
-                      print(f"Attempt {attempt}/3 failed for {filename}: {error}")
-                      time.sleep(attempt * 3)
-              if last_error:
-                  failures.append(f"{filename}: {last_error}")
-                  print(f"MISSING {filename}: {last_error}")
+                      return
+                  except Exception as exc:
+                      error = exc
+                      print(f"Attempt {attempt}/3 failed for {filename}: {exc}")
+                      time.sleep(attempt * 2)
+              if required:
+                  failures.append(f"{filename}: {error}")
+              else:
+                  print(f"Optional variant unavailable: {filename}: {error}")
 
-          print(f"Validated {len(assets) - len(failures)} of {len(assets)} available official card images.")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"missing_count={len(failures)}\n")
+          for card in cards:
+              name = card.get("name", "")
+              key = slug(name)
+              base = card.get("picture_url")
+              fetch(base, key + ".png", True)
+              for field, suffix in (("evolution_picture_url", "-ev1.png"), ("hero_picture_url", "-hero.png")):
+                  variant = card.get(field)
+                  if variant and variant != base:
+                      fetch(variant, key + suffix, False)
+
+          print(f"Processed artwork for {len(cards)} cards.")
+          if failures:
+              print("Missing required base card art:")
+              for failure in failures:
+                  print(" - " + failure)
+              raise SystemExit(1)
           PY
 
       - name: Commit the embedded images to main
@@ -92,14 +91,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add app/src/main/assets/cards/*.png
           if git diff --cached --quiet; then
-            echo "No new card art files to commit."
+            echo "All available card images are already embedded."
             exit 0
           fi
-          git commit -m "Add missing official Clash Royale card artwork"
+          git commit -m "Bundle official card artwork for offline collection"
           git push origin HEAD:main
-
-      - name: Report unresolved official assets
-        if: steps.download.outputs.missing_count != '0'
-        run: |
-          echo "Some official image URLs are still unavailable. Successful downloads were committed; see the download step logs."
-          exit 1
