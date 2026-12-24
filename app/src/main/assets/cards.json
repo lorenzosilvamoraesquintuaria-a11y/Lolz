@@ -626,7 +626,7 @@
     "rarity": "champion",
     "elixir": 5,
     "picture_url": "https://api-assets.clashroyale.com/cards/300/p7OQmOAFTery7zCzlpDdm-LOD1kINTm42AwIHchZfWk.png",
-    "evolution_picture_url": "https://api-assets.clashroyale.com/cardevolutions/300/p7OQmOAFTery7zCzlpDdm-LOD1kINTm42AwIHchZfWk.png",
+    "evolution_picture_url": null,
     "hero_picture_url": null
   },
   {
