@@ -1,0 +1,97 @@
+name: Download missing Clash Royale card art
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - ".github/workflows/download-card-art.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  download-card-art:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Download and validate the 18 official card images
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import time
+          import urllib.request
+
+          assets = {
+              "ronin.png": "https://api-assets.clashroyale.com/cards/300/X0dTFs7OGUavreDEzOtYd_YNZ8Zly6qgAE-dd-bNfWU.png",
+              "minion-giant.png": "https://api-assets.clashroyale.com/cards/300/VRjL0yVLzrnoe-IBh2l2fDHDok0L-UoM9cG-X_8xbMk.png",
+              "barbarian-king.png": "https://api-assets.clashroyale.com/cards/300/y_9ptoQP31ba01_EDFvXb7k9OotwUAhZRAkMbj2zmHk.png",
+              "giant-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/Axr4ox5_b7edmLsoHxBX3vmgijAIibuF6RImTbqLlXE.png",
+              "minion-horde-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/Wyjq5l0IXHTkX9Rmpap6HaH08MvjbxFp1xBO9a47YSI.png",
+              "princess-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/bAwMcqp9EKVIKH3ZLm_m0MqZFSG72zG-vKxpx8aKoVs.png",
+              "elite-barbarians-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/C88C5JH_F3lLZj6K-tLcMo5DPjrFmvzIb1R2M6xCfTE.png",
+              "archer-queen-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/p7OQmOAFTery7zCzlpDdm-LOD1kINTm42AwIHchZfWk.png",
+              "electro-giant-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/_uChZkNHAMq6tPb3v6A49xinOe3CnhjstOhG6OZbPYc.png",
+              "mirror-ev1.png": "https://api-assets.clashroyale.com/cardevolutions/300/wC6Cm9rKLEOk72zTsukVwxewKIoO4ZcMJun54zCPWvA.png",
+              "balloon-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/qBipxLo-3hhCnPrApp2Nn3b2NgrSrvwzWytvREev0CY.png",
+              "valkyrie-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/0lIoYf3Y_plFTzo95zZL93JVxpfb3MMgFDDhgSDGU9A.png",
+              "ice-wizard-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/W3dkw0HTw9n1jB-zbknY2w3wHuyuLxSRIAV5fUT1SEY.png",
+              "dark-prince-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/M7fXlrKXHu2IvpSGpk36kXVstslbR08Bbxcy0jQcln8.png",
+              "bowler-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/SU4qFXmbQXWjvASxVI6z9IJuTYolx4A0MKK90sTIE88.png",
+              "electro-wizard-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/RsFaHgB3w6vXsTjXdPr3x8l_GbV9TbOUCvIx07prbrQ.png",
+              "berserker-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/NA6W8S1JBYBlOPwD3dNvJLFvVDKq-UuBs_J3i3ewLFI.png",
+              "tombstone-hero.png": "https://api-assets.clashroyale.com/cardheroes/300/LjSfSbwQfkZuRJY4pVxKspZ-a0iM5KAhU8w-a_N5Z7Y.png",
+          }
+
+          destination = "app/src/main/assets/cards"
+          os.makedirs(destination, exist_ok=True)
+
+          for filename, url in assets.items():
+              target = os.path.join(destination, filename)
+              last_error = None
+              for attempt in range(1, 4):
+                  try:
+                      request = urllib.request.Request(
+                          url,
+                          headers={"User-Agent": "DeckRoyale-AssetSync/1.0"}
+                      )
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          data = response.read()
+                      if len(data) < 1024 or data[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+                          raise ValueError(f"Invalid or incomplete PNG ({len(data)} bytes)")
+                      width = int.from_bytes(data[16:20], "big")
+                      height = int.from_bytes(data[20:24], "big")
+                      if width < 100 or height < 100:
+                          raise ValueError(f"Unexpected image dimensions: {width}x{height}")
+                      with open(target, "wb") as output:
+                          output.write(data)
+                      print(f"OK {filename}: {width}x{height}, {len(data)} bytes")
+                      last_error = None
+                      break
+                  except Exception as error:
+                      last_error = error
+                      print(f"Attempt {attempt}/3 failed for {filename}: {error}")
+                      time.sleep(attempt * 3)
+              if last_error:
+                  raise SystemExit(f"Could not download {filename}: {last_error}")
+
+          print(f"Validated {len(assets)} official card images.")
+          PY
+
+      - name: Commit the embedded images to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/assets/cards/*.png
+          if git diff --cached --quiet; then
+            echo "No new card art files to commit."
+            exit 0
+          fi
+          git commit -m "Add missing official Clash Royale card artwork"
+          git push origin HEAD:main
