@@ -3,8 +3,6 @@ name: Download missing Clash Royale card art
 on:
   push:
     branches: [ "main" ]
-    paths:
-      - ".github/workflows/download-card-art.yml"
   workflow_dispatch:
 
 permissions:
