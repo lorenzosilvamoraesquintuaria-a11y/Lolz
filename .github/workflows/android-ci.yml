@@ -20,14 +20,43 @@ jobs:
         with:
           packages: platform-tools
       - name: Install Android 36 platform
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "system-images;android-35;google_apis;x86_64"
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "9.6.0"
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
+      - name: Smoke test on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_2
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb logcat -c
+            adb shell am force-stop com.lolzexploit
+            adb shell monkey -p com.lolzexploit 1
+            sleep 20
+            adb logcat -d -v brief > app-startup-logcat.txt
+            if grep -E "FATAL EXCEPTION|Process: com\\.lolzexploit|AndroidRuntime" app-startup-logcat.txt; then
+              echo "Startup crash detected."
+              exit 1
+            fi
+            if ! adb shell pidof com.lolzexploit; then
+              echo "Deck Royale process is not running after launch."
+              exit 1
+            fi
+      - name: Upload startup diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deck-royale-startup-diagnostics
+          path: app-startup-logcat.txt
+          if-no-files-found: ignore
       - name: Upload debug APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: deck-royale-debug
