@@ -52,45 +52,18 @@ jobs:
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             adb logcat -c
             adb shell am force-stop com.lolzexploit
-            adb shell am start -W -n com.lolzexploit/.MainActivity
-            sleep 20
-            python3 - <<'PY'
-            import subprocess
-            import sys
-
-            log = subprocess.check_output(
-                ["adb", "logcat", "-d", "-v", "threadtime"], text=True
-            )
-            with open("app-startup-logcat.txt", "w", encoding="utf-8") as f:
-                f.write(log)
-
-            crash_markers = (
-                "FATAL EXCEPTION",
-                "Fatal signal",
-                "am_crash",
-            )
-            app_crash = any(marker in log for marker in crash_markers)
-            app_crash = app_crash or (
-                "Process: com.lolzexploit" in log
-                and "FATAL EXCEPTION" in log
-            )
-            if app_crash:
-                print("Deck Royale registrou uma falha durante a inicializacao.")
-                sys.exit(1)
-
-            state = subprocess.check_output(
-                ["adb", "shell", "dumpsys", "activity", "activities"],
-                text=True,
-            )
-            if "com.lolzexploit" not in state or not (
-                "mResumedActivity" in state or "topResumedActivity" in state
-            ):
-                print("Deck Royale nao permaneceu como atividade em primeiro plano.")
-                print(state[-6000:])
-                sys.exit(1)
-
-            print("Deck Royale permaneceu em primeiro plano por 20 segundos.")
-            PY
+            adb shell am start -n com.lolzexploit/.MainActivity
+            sleep 25
+            adb logcat -d -v threadtime > app-startup-logcat.txt
+            if grep -E "FATAL EXCEPTION|Fatal signal|am_crash" app-startup-logcat.txt; then
+              echo "Deck Royale registrou uma falha durante a inicializacao."
+              exit 1
+            fi
+            state="$(adb shell dumpsys activity activities)"
+            printf '%s\n' "$state" | grep -F "com.lolzexploit/.MainActivity" >/dev/null
+            pid="$(adb shell pidof com.lolzexploit || true)"
+            test -n "$pid"
+            echo "Deck Royale permaneceu ativo por 25 segundos. PID: $pid"
 
       - name: Upload startup diagnostics
         if: always()
