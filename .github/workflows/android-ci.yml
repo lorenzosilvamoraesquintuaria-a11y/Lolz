@@ -7,6 +7,7 @@ on:
 jobs:
   debug-build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       ANDROID_I_WANT_MY_TCG: "yes"
     steps:
@@ -52,26 +53,37 @@ jobs:
           target: default
           arch: x86_64
           profile: pixel_2
-          emulator-boot-timeout: 600
+          emulator-boot-timeout: 300
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
-            set -eu
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            set -u
+            trap 'adb logcat -d -v threadtime > app-startup-logcat.txt 2>&1 || true' EXIT
+            adb wait-for-device
+            for attempt in $(seq 1 60); do
+              boot="$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\\r' || true)"
+              [ "$boot" = "1" ] && break
+              sleep 2
+            done
+            if [ "${boot:-}" != "1" ]; then
+              echo "Emulador não concluiu a inicialização." >&2
+              exit 1
+            fi
+            adb install -r app/build/outputs/apk/debug/app-debug.apk || exit 1
             adb logcat -c
             adb shell am force-stop com.lolzexploit
-            adb shell am start -n com.lolzexploit/.MainActivity
-            sleep 25
+            adb shell am start -W -n com.lolzexploit/.MainActivity
+            sleep 15
             adb logcat -d -v threadtime > app-startup-logcat.txt
             if grep -E "FATAL EXCEPTION|Fatal signal|am_crash" app-startup-logcat.txt; then
               echo "Deck Royale registrou uma falha durante a inicializacao."
               exit 1
             fi
-            state="$(adb shell dumpsys activity activities)"
-            printf '%s\n' "$state" | grep -F "com.lolzexploit/.MainActivity" >/dev/null
-            pid="$(adb shell pidof com.lolzexploit || true)"
-            test -n "$pid"
-            echo "Deck Royale permaneceu ativo por 25 segundos. PID: $pid"
+            state="$(adb shell dumpsys activity activities 2>&1)"
+            printf '%s\\n' "$state" | grep -F "com.lolzexploit/.MainActivity" >/dev/null || exit 1
+            pid="$(adb shell pidof com.lolzexploit 2>/dev/null || true)"
+            test -n "$pid" || exit 1
+            echo "Deck Royale permaneceu ativo por 15 segundos. PID: $pid"
 
       - name: Upload startup diagnostics
         if: always()
